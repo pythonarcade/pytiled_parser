@@ -66,7 +66,19 @@ def parse(file: Path, encoding: str) -> TiledMap:
     """
     with open(file, encoding=encoding) as map_file:
         raw_tiled_map = json.load(map_file)
+    return parse_json_map(raw_tiled_map, file, encoding)
 
+
+def parse_json_map(
+    raw_tiled_map: dict, file: Path, encoding: str = "utf-8"
+) -> TiledMap:
+    """Parse a decoded JSON map without opening the map file.
+
+    Args:
+        raw_tiled_map: Map dictionary, such as the result of ``json.loads()``.
+        file: Map path used to resolve relative tileset and template paths.
+        encoding: Character encoding for external files.
+    """
     parent_dir = file.parent
 
     raw_tilesets: List[Union[RawTileSet, RawTilesetMapping]] = raw_tiled_map["tilesets"]

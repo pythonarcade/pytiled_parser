@@ -1,12 +1,14 @@
 """Tests for maps"""
 
 import importlib.util
+import json
 import os
+import xml.etree.ElementTree as etree
 from pathlib import Path
 
 import pytest
 
-from pytiled_parser import UnknownFormat, parse_map
+from pytiled_parser import UnknownFormat, parse_json_map, parse_map, parse_tmx_map
 from pytiled_parser.common_types import OrderedPair, Size
 
 TESTS_DIR = Path(os.path.dirname(os.path.abspath(__file__)))
@@ -92,6 +94,49 @@ def test_map_integration(parser_type, map_test):
     fix_map(expected.EXPECTED)
     fix_map(casted_map)
     assert casted_map == expected.EXPECTED
+
+
+@pytest.mark.parametrize("map_test", ALL_MAP_TESTS)
+@pytest.mark.parametrize("parser_type", ["json", "tmx"])
+def test_parse_loaded_map(map_test, parser_type):
+    source = map_test / ("map." + parser_type)
+    # Only the external tilesets and templates should need to exist on disk.
+    path = map_test / "unsaved.map"
+    expected = parse_map(source)
+    expected.map_file = path
+
+    if parser_type == "json":
+        data = json.loads(source.read_text(encoding="utf-8"))
+        parse = parse_json_map
+        serialize = json.dumps
+    else:
+        data = etree.parse(source).getroot()
+        parse = parse_tmx_map
+        serialize = etree.tostring
+
+    original = serialize(data)
+    assert parse(data, path) == expected
+    assert serialize(data) == original
+
+
+def test_loaded_json_preserves_legacy_tiles():
+    source = MAP_TESTS / "embedded_tileset" / "map.json"
+    data = json.loads(source.read_text(encoding="utf-8"))
+    data["tilesets"][0]["tiles"] = {"2": {}}
+
+    result = parse_json_map(data, source)
+    assert result.tilesets[1].tiles[2].id == 2
+    assert data["tilesets"][0]["tiles"] == {"2": {}}
+
+
+def test_loaded_tmx_preserves_unnamed_layer():
+    source = MAP_TESTS / "no_layers" / "map.tmx"
+    data = etree.parse(source).getroot()
+    layer = etree.SubElement(data, "objectgroup")
+
+    result = parse_tmx_map(data, source)
+    assert result.layers[0].name == ""
+    assert "name" not in layer.attrib
 
 
 def test_json_invalid_tileset():

@@ -310,6 +310,7 @@ def parse(
         if isinstance(raw_tileset["tiles"], dict):
             for raw_tile_id, raw_tile in raw_tileset["tiles"].items():
                 assert raw_tile.get("id") is None
+                raw_tile = raw_tile.copy()
                 raw_tile["id"] = int(raw_tile_id)
                 tiles[raw_tile["id"]] = _parse_tile(
                     raw_tile, encoding, external_path=external_path
