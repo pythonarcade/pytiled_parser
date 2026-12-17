@@ -155,11 +155,8 @@ def _parse_common(raw_layer: etree.Element) -> Layer:
     Returns:
         Layer: The attributes in common of all layer types
     """
-    if raw_layer.attrib.get("name") is None:
-        raw_layer.attrib["name"] = ""
-
     common = Layer(
-        name=raw_layer.attrib["name"],
+        name=raw_layer.attrib.get("name", ""),
     )
 
     if raw_layer.attrib.get("opacity") is not None:

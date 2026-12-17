@@ -320,12 +320,14 @@ def parse(
         )
 
         if isinstance(template, dict):
+            raw_object = raw_object.copy()
             loaded_template = template["object"]
             for key in loaded_template:
                 if key != "id":
                     if key == "properties":
-                        if "properties" not in raw_object:
-                            raw_object["properties"] = []
+                        raw_object["properties"] = list(
+                            raw_object.get("properties", [])
+                        )
 
                         for prop in loaded_template["properties"]:
 

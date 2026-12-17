@@ -14,7 +14,9 @@ PyTiled Parser is not tied to any particular graphics library or game engine.
 from .common_types import Color, OrderedPair, Size
 from .exception import UnknownFormat
 from .layer import Chunk, ImageLayer, Layer, LayerGroup, ObjectLayer, TileLayer
-from .parser import parse_map, parse_world, parse_tileset
+from .parser import parse_map, parse_tileset, parse_world
+from .parsers.json.tiled_map import parse_json_map
+from .parsers.tmx.tiled_map import parse_tmx_map
 from .properties import Properties, Property
 from .tiled_map import TiledMap
 from .tileset import Frame, Grid, Tile, Tileset, Transformations
@@ -32,6 +34,8 @@ __all__ = [
     "ObjectLayer",
     "TileLayer",
     "parse_map",
+    "parse_json_map",
+    "parse_tmx_map",
     "parse_world",
     "parse_tileset",
     "Properties",

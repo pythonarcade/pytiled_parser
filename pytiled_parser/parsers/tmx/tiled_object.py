@@ -1,4 +1,5 @@
 import xml.etree.ElementTree as etree
+from copy import deepcopy
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -291,6 +292,7 @@ def parse(
                     properties_element is not None
                     and temp_properties_element is not None
                 ):
+                    properties_element = deepcopy(properties_element)
                     for prop in temp_properties_element:
 
                         found = False

@@ -23,7 +23,19 @@ def parse(file: Path, encoding: str) -> TiledMap:
     """
     with open(file, encoding=encoding) as map_file:
         raw_map = etree.parse(map_file).getroot()
+    return parse_tmx_map(raw_map, file, encoding)
 
+
+def parse_tmx_map(
+    raw_map: etree.Element, file: Path, encoding: str = "utf-8"
+) -> TiledMap:
+    """Parse a TMX root element without opening the map file.
+
+    Args:
+        raw_map: The ``<map>`` element returned by ``ElementTree.fromstring()``.
+        file: Map path used to resolve relative tileset and template paths.
+        encoding: Character encoding for external files.
+    """
     parent_dir = file.parent
 
     raw_tilesets = raw_map.findall("./tileset")
