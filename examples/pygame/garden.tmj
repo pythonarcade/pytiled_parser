@@ -1,0 +1,74 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.10.2",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "infinite": false,
+  "width": 12,
+  "height": 8,
+  "tilewidth": 4,
+  "tileheight": 4,
+  "backgroundcolor": "#1d252f",
+  "nextlayerid": 3,
+  "nextobjectid": 1,
+  "tilesets": [
+    {
+      "firstgid": 1,
+      "name": "Garden",
+      "tilewidth": 4,
+      "tileheight": 4,
+      "tilecount": 3,
+      "columns": 3,
+      "image": "garden.ppm",
+      "imagewidth": 12,
+      "imageheight": 4,
+      "spacing": 0,
+      "margin": 0
+    }
+  ],
+  "layers": [
+  {
+    "id": 1,
+    "name": "Grass",
+    "type": "tilelayer",
+    "width": 12,
+    "height": 8,
+    "x": 0,
+    "y": 0,
+    "opacity": 1,
+    "visible": true,
+    "data": [
+      0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
+      0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+      0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Ponds and paths",
+    "type": "tilelayer",
+    "width": 12,
+    "height": 8,
+    "x": 0,
+    "y": 0,
+    "opacity": 1,
+    "visible": true,
+    "data": [
+      0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 2, 0, 3, 0, 0, 2, 0, 0, 0,
+      0, 0, 2, 2, 2, 3, 0, 2, 2, 2, 0, 0,
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+      0, 0, 2, 2, 2, 3, 0, 2, 2, 2, 0, 0,
+      0, 0, 0, 2, 0, 3, 0, 0, 2, 0, 0, 0,
+      0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0
+    ]
+  }
+  ]
+}
