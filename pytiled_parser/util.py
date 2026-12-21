@@ -50,7 +50,7 @@ def load_object_template(file_path: Path, encoding: str) -> Any:
     template_format = check_format(file_path, encoding)
 
     new_tileset = None
-    new_tileset_path = None
+    tileset_path = None
 
     if template_format == "tmx":
         with open(file_path, encoding=encoding) as template_file:
@@ -60,16 +60,14 @@ def load_object_template(file_path: Path, encoding: str) -> Any:
             if tileset_element is not None:
                 tileset_path = Path(file_path.parent / tileset_element.attrib["source"])
                 new_tileset = load_object_tileset(tileset_path, encoding)
-                new_tileset_path = tileset_path.parent
     else:
         with open(file_path, encoding=encoding) as template_file:
             template = json.load(template_file)
             if "tileset" in template:
                 tileset_path = Path(file_path.parent / template["tileset"]["source"])  # type: ignore
                 new_tileset = load_object_tileset(tileset_path, encoding)
-                new_tileset_path = tileset_path.parent
 
-    return (template, new_tileset, new_tileset_path)
+    return (template, new_tileset, tileset_path)
 
 
 def load_object_tileset(file_path: Path, encoding: str) -> Any:
