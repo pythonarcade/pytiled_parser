@@ -6,7 +6,7 @@ import pygame
 
 from pytiled_parser import TiledMap, TileLayer, parse_map
 
-MAP_PATH = Path(__file__).resolve().with_name("garden.tmj")
+MAP_PATH = Path(__file__).resolve().parents[1] / "assets" / "garden.tmj"
 SCALE = 8
 
 

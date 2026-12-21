@@ -48,6 +48,7 @@ Thus the decision to allow duplicate layer names is up to the implementation, as
 ## Examples
 
 - [Render a Tiled map with Pygame](examples/pygame/README.md)
+- [Render a Tiled map with Pyglet](examples/pyglet/README.md)
 
 ## Development
 

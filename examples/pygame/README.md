@@ -12,7 +12,7 @@ Pygame is only needed for this example.
 
 `parse_map()` loads `garden.tmj`. The script draws the visible tile layers in
 order, skips empty cells (GID 0), and subtracts the tileset's first GID to find
-each tile in `garden.ppm`. The map and its tiny spritesheet are included, so
+each tile in `garden.png`. The map and its tiny spritesheet are included, so
 there is nothing to download separately.
 
 This intentionally renders only what the sample uses: a finite orthogonal map,
