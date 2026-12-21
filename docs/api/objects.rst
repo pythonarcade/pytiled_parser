@@ -1,4 +1,5 @@
 .. _objects_api:
+
 Objects
 =======
 

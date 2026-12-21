@@ -59,15 +59,14 @@ Run `pytest --cov=pytiled_parser` to run the test harness and report coverage.
 
 ### Docs
 
-Install Docs dependencies with the command `python -m pip install ".[docs]"`
+After installing the development dependencies, build the documentation from
+the repository root:
 
-To serve the docs locally:
-
+```bash
+python -m sphinx -b html docs docs/_build/html
 ```
-mkdocs serve
-```
 
-They can then be accessed on http://localhost:8000
+Open `docs/_build/html/index.html` to read the local documentation.
 
 ## Credits
 

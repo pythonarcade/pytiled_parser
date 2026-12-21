@@ -1,4 +1,5 @@
 .. _common_types_api:
+
 Common Types
 ============
 

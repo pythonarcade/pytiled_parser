@@ -1,4 +1,5 @@
-.. _api:
+.. _programming_guide:
+
 Programming Guide
 =================
 

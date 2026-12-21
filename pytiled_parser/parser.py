@@ -40,14 +40,14 @@ def parse_map(file: Path, encoding: str = "utf-8") -> TiledMap:
 
 
 def parse_tileset(file: Path, encoding: str = "utf-8") -> Tileset:
-    """Parse the raw Tiled Tileset into a pytiled_parser type
+    """Load a standalone Tiled tileset.
 
     Args:
-        file: Path to the map file
-        encoding: The character encoding set to use when opening the file
+        file: Path to a TSX or JSON tileset file.
+        encoding: Character encoding used to open the tileset file.
 
     Returns:
-        Tileset: A parsed and typed Tileset
+        A parsed Tileset with a starting global tile ID of 1.
     """
     parser = check_format(file, encoding)
 
