@@ -156,12 +156,10 @@ class Tileset:
             tilesets it is editable and is used when displaying the tileset.
         firstgid: The global ID to give to the first Tile in this tileset. Global IDs
             for the rest of the tiles will increment from this number.
-        spacing: The spacing in pixels between the tiles in this tileset (applies to
-            the tileset image).
+        spacing: Pixel spacing between adjacent tiles in the tileset image. Defaults to 0.
         type: Will always be `tileset`. Is statically included as a way to determine the
             type of a JSON file since Tiled does not have different extesnsions for map
             and tileset JSON files(as opposed to TMX/TSX files). This value will typically not be used.
-        spacing: Spacing between adjacent tiles in the image in pixels. Defaults to 0.
         margin: Buffer between the image edge and the first tile in the image in pixels. Defaults to 0.
         tiled_version: The version of Tiled this tileset was saved with
         version: The version of the JSON or TSX format this tileset was saved with.
