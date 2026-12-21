@@ -191,6 +191,7 @@ class Tileset:
         tile_render_size: The size to use when rendering tiles from this tileset. Can be either "tile" or "grid".
         fill_mode: The fill mode to use when rendering tiles from this tileset.
             Can be either "stretch" or "preserve-aspect-fit".
+        tileset_file: Absolute path to the source file, or None for an embedded tileset.
     """
 
     name: str
@@ -227,3 +228,4 @@ class Tileset:
     tiles: Optional[Dict[int, Tile]] = None
     wang_sets: Optional[List[WangSet]] = None
     alignment: Optional[str] = None
+    tileset_file: Optional[Path] = attr.ib(default=None, cmp=False)

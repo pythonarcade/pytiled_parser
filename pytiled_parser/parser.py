@@ -54,17 +54,20 @@ def parse_tileset(file: Path, encoding: str = "utf-8") -> Tileset:
     if parser == "tmx":
         with open(file, encoding=encoding) as map_file:
             raw_tileset = etree.parse(map_file).getroot()
-        return tmx_tileset_parse(raw_tileset, 1, encoding)
+        tileset = tmx_tileset_parse(raw_tileset, 1, encoding)
     else:
         try:
             with open(file, encoding=encoding) as my_file:
                 raw_tileset = json.load(my_file)
-            return json_tileset_parse(raw_tileset, 1, encoding)
+            tileset = json_tileset_parse(raw_tileset, 1, encoding)
         except ValueError:
             raise UnknownFormat(
                 "Unknowm Tileset Format, please use either the TSX or JSON format. "
                 "This message could also mean your tileset file is invalid or corrupted."
             )
+
+    tileset.tileset_file = Path(file).resolve()
+    return tileset
 
 
 def parse_world(file: Path, encoding: str = "utf-8") -> World:

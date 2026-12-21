@@ -80,7 +80,7 @@ def parse(file: Path, encoding: str) -> TiledMap:
             with open(tileset_path, encoding=encoding) as raw_tileset_file:
                 if parser == "tmx":
                     raw_tileset_external = etree.parse(raw_tileset_file).getroot()
-                    tilesets[raw_tileset["firstgid"]] = parse_tmx_tileset(
+                    tileset = parse_tmx_tileset(
                         raw_tileset_external,
                         raw_tileset["firstgid"],
                         encoding,
@@ -88,7 +88,7 @@ def parse(file: Path, encoding: str) -> TiledMap:
                     )
                 else:
                     try:
-                        tilesets[raw_tileset["firstgid"]] = parse_json_tileset(
+                        tileset = parse_json_tileset(
                             json.load(raw_tileset_file),
                             raw_tileset["firstgid"],
                             encoding,
@@ -99,6 +99,8 @@ def parse(file: Path, encoding: str) -> TiledMap:
                             "Unknown Tileset Format, please use either the TSX or JSON format. "
                             "This message could also mean your tileset file is invalid or corrupted."
                         )
+            tileset.tileset_file = tileset_path.resolve()
+            tilesets[raw_tileset["firstgid"]] = tileset
         else:
             # Is an embedded Tileset
             raw_tileset = cast(RawTileSet, raw_tileset)
@@ -159,12 +161,14 @@ def parse(file: Path, encoding: str) -> TiledMap:
                         highest_firstgid = max(map_.tilesets.keys())
                         last_tileset_count = map_.tilesets[highest_firstgid].tile_count
                         new_firstgid = highest_firstgid + last_tileset_count
-                        map_.tilesets[new_firstgid] = parse_json_tileset(
+                        tileset = parse_json_tileset(
                             tiled_object.new_tileset,
                             new_firstgid,
                             encoding,
-                            tiled_object.new_tileset_path,
+                            tiled_object.new_tileset_path.parent,
                         )
+                        tileset.tileset_file = tiled_object.new_tileset_path.resolve()
+                        map_.tilesets[new_firstgid] = tileset
                         tiled_object.gid = tiled_object.gid + (new_firstgid - 1)
 
                     else:
