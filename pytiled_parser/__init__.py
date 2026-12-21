@@ -17,6 +17,8 @@ from .layer import Chunk, ImageLayer, Layer, LayerGroup, ObjectLayer, TileLayer
 from .parser import parse_map, parse_world, parse_tileset
 from .properties import Properties, Property
 from .tiled_map import TiledMap
+from .tiled_object import Ellipse, Point, Polygon, Polyline, Rectangle, Text, TiledObject
+from .tiled_object import Tile as TileObject
 from .tileset import Frame, Grid, Tile, Tileset, Transformations
 from .world import World, WorldMap
 
@@ -37,6 +39,14 @@ __all__ = [
     "Properties",
     "Property",
     "TiledMap",
+    "Ellipse",
+    "Point",
+    "Polygon",
+    "Polyline",
+    "Rectangle",
+    "Text",
+    "TiledObject",
+    "TileObject",
     "Frame",
     "Grid",
     "Tile",
