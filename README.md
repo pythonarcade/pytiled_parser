@@ -45,6 +45,11 @@ Layers are loaded as an ordered list of `Layer` objects within the map. They can
 
 Thus the decision to allow duplicate layer names is up to the implementation, as an example, [Arcade](https://arcade.academy) does not allow duplicate layer names, as it re-roganizes layers into dictionaries based on the name.
 
+## Examples
+
+- [Render a Tiled map with Pygame](examples/pygame/README.md)
+- [Render a Tiled map with Pyglet](examples/pyglet/README.md)
+
 ## Development
 
 To develop pytiled parser, clone the repo, create a `venv` using a supported Python version, and activate it. Then install the package as well as all testing, linting, and formatting dependencies with the command `python -m pip install -e ".[dev]"`.
